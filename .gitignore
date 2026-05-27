@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dylib
+*.egg-info/
+dist/
+build/
+.eggs/
+_skbuild/
+*.whl
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.ncu-rep
+.DS_Store
+**/.DS_Store

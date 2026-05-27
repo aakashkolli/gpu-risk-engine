@@ -1,0 +1,26 @@
+{
+  "corr_path_gen": {
+    "version": "1.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "gpu_available": false,
+    "headline_N": 200,
+    "headline_S": 10000,
+    "numpy_ms": 3.154
+  },
+  "batched_payoff": {
+    "version": "1.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "gpu_available": false,
+    "headline_N": 200,
+    "headline_S": 10000,
+    "numpy_ms": 60.169
+  },
+  "tail_risk_reduce": {
+    "version": "1.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "gpu_available": false,
+    "headline_S": 10000,
+    "histogram_ms": 0.597,
+    "sort_ms": 0.387
+  }
+}

@@ -1,0 +1,32 @@
+name: gpu-risk-engine
+channels:
+  - conda-forge
+  - nvidia
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.12
+  - cmake>=3.25
+  - ninja
+  - liblapack
+  - openblas
+  - pip
+  - pip:
+      - numpy>=1.26
+      - pandas>=2.0
+      - scipy>=1.12
+      - plotly>=5.0
+      - scikit-learn>=1.4
+      # JAX: use cuda12 variant on GPU machines, cpu on CPU-only
+      - jax>=0.4.28
+      # PyTorch for CUDA event timing in benchmarks (CPU-only wheel for macOS)
+      - torch>=2.2
+      # Build tools
+      - scikit-build-core>=0.10
+      - pybind11>=2.12
+      # Dev / test
+      - pytest>=8.0
+      - ruff>=0.4
+      - mypy>=1.10
+      # Install the risk_engine package itself (builds C++ extension)
+      - -e .

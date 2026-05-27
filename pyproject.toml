@@ -1,0 +1,64 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "risk-engine"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.12",
+    "plotly>=5.0",
+    "jax>=0.4.28",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "jax[cuda12]>=0.4.28",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "black>=24.0",
+    "mypy>=1.10",
+    "scikit-learn>=1.4",
+]
+
+[tool.scikit-build]
+cmake.source-dir = "cpp"
+wheel.packages = ["src/risk_engine"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+module = ["triton", "triton.language", "torch", "torch.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pandas", "pandas.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["plotly", "plotly.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: marks tests as requiring a CUDA GPU (deselect with '-m \"not gpu\"')",
+]
+testpaths = ["tests"]

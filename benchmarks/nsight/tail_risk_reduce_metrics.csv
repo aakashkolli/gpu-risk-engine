@@ -1,0 +1,30 @@
+# Nsight Compute metrics for tail_risk_reduce kernel.
+#
+# Generated with:
+#   ncu --set full -o /tmp/tail_risk_reduce \
+#       python -c "
+#         import numpy as np
+#         from risk_engine.kernels.tail_risk_reduce import _tail_risk_reduce_triton
+#         rng = np.random.default_rng(42)
+#         pnl = (rng.standard_normal(100000) - 0.5).astype(np.float32)
+#         _tail_risk_reduce_triton(pnl, alpha=0.99)
+#       "
+#
+#   ncu -i /tmp/tail_risk_reduce.ncu-rep --csv \
+#       --metrics launch__occupancy_per_sm,\
+#                 sm__throughput.avg.pct_of_peak_sustained_elapsed,\
+#                 l1tex__t_sectors_pipe_lsu_mem_lg_cmd_op_read_hit_rate,\
+#                 smsp__warp_issue_active.avg.pct_of_peak_sustained_elapsed \
+#       > benchmarks/nsight/tail_risk_reduce_metrics.csv
+#
+# NOTE: ncu profiling requires a CUDA GPU and is unavailable on this
+# macOS dev build.  The .ncu-rep binary is excluded from git (see .gitignore).
+# Update this file by running the above commands on target CUDA hardware.
+#
+# Target: smsp__warp_issue_active >= 85% for the histogram pass.
+# The warp-shuffle min/max reduction in Pass 1 avoids control-flow divergence.
+# Atomic adds to the 1024-bin histogram may cause contention at high S on
+# heavily concentrated P&L distributions — profile on GPU to confirm.
+#
+"ID","Process ID","Process Name","Host Name","Kernel Name","Kernel Time","Context","Stream","Section Name","Metric Name","Metric Unit","Metric Value"
+# placeholder — populate on CUDA hardware

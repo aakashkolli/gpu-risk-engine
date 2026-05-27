@@ -1,0 +1,19 @@
+# Nsight Compute metrics for corr_path_gen kernel.
+#
+# Generated with:
+#   ncu --set full -o /tmp/corr_path_gen \
+#       python -c "from risk_engine.kernels import corr_path_gen; ..."
+#
+#   ncu -i /tmp/corr_path_gen.ncu-rep --csv \
+#       --metrics launch__occupancy_per_sm,\
+#                 sm__throughput.avg.pct_of_peak_sustained_elapsed,\
+#                 l1tex__t_sectors_pipe_lsu_mem_lg_cmd_op_read_hit_rate,\
+#                 smsp__warp_issue_active.avg.pct_of_peak_sustained_elapsed \
+#       > benchmarks/nsight/corr_path_gen_metrics.csv
+#
+# NOTE: ncu profiling requires a CUDA GPU and is unavailable on this
+# macOS dev build.  The .ncu-rep binary is excluded from git (see .gitignore).
+# Update this file by running the above commands on target CUDA hardware.
+#
+"ID","Process ID","Process Name","Host Name","Kernel Name","Kernel Time","Context","Stream","Section Name","Metric Name","Metric Unit","Metric Value"
+# placeholder — populate on CUDA hardware
